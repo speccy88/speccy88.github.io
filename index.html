@@ -30,8 +30,8 @@
     <link rel="apple-touch-icon" href="art/charlie-180.png" />
     <link rel="preload" as="font" type="font/woff2" href="polices/anton.woff2" crossorigin />
     <link rel="preload" as="font" type="font/woff2" href="polices/dm-sans.woff2" crossorigin />
-    <link rel="stylesheet" href="style.css?v=2" />
-    <script defer src="site.js?v=2"></script>
+    <link rel="stylesheet" href="style.css?v=3" />
+    <script defer src="site.js?v=3"></script>
   </head>
   <body>
     <a class="skip" href="#jeux">Aller aux jeux</a>
@@ -4212,16 +4212,28 @@
           <svg class="ico i-x" aria-hidden="true" focusable="false"><use href="#x"></use></svg>
         </button>
       </div>
-      <label class="search-box"
-        ><svg class="ico i-search" aria-hidden="true" focusable="false"><use href="#search"></use></svg
-        ><input
-          type="search"
+      <div class="search-box">
+        <label for="projet-recherche">
+          <svg class="ico i-search" aria-hidden="true" focusable="false"><use href="#search"></use></svg>
+          <span class="sr-only">Nom du projet ou mot-clé</span>
+        </label>
+        <input
+          id="projet-recherche"
+          type="text"
+          role="searchbox"
+          inputmode="search"
+          enterkeyhint="search"
           placeholder="Jeu, outil, plateforme…"
           autocomplete="off"
-          aria-label="Nom du projet ou mot-clé"
+          autocapitalize="off"
+          spellcheck="false"
           aria-controls="resultats"
           autofocus
-      /></label>
+        />
+        <button type="button" class="clear-query" aria-label="Effacer la recherche">
+          <svg class="ico i-x" aria-hidden="true" focusable="false"><use href="#x"></use></svg>
+        </button>
+      </div>
       <p class="sr-only" id="search-count" role="status"></p>
       <ul id="resultats"></ul>
     </dialog>

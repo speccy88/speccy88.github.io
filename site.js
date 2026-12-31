@@ -404,9 +404,21 @@
     toggleNav(false);
     field.value = "";
     findProjects();
+    sizeSearch();
     search.showModal();
-    field.focus();
+    if (document.activeElement !== field) field.focus({ preventScroll: true });
+    window.visualViewport?.addEventListener("resize", sizeSearch);
   }
+  function sizeSearch() {
+    const view = window.visualViewport;
+    if (view && view.scale === 1) search.style.setProperty("--visible-height", view.height + "px");
+  }
+  search.addEventListener("close", () => window.visualViewport?.removeEventListener("resize", sizeSearch));
+  one(".clear-query", search).addEventListener("click", () => {
+    field.value = "";
+    field.focus({ preventScroll: true });
+    findProjects();
+  });
   one(".search-open").addEventListener("click", openSearch);
   field.addEventListener("input", findProjects);
   search.addEventListener("keydown", (e) => {
