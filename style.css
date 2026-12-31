@@ -345,11 +345,22 @@ h2,
   color: white;
   white-space: nowrap;
 }
+.brand a,
+.profile-link {
+  display: grid;
+  place-items: center;
+  min-height: 44px;
+  min-width: 44px;
+}
+.profile-link img {
+  display: block;
+  width: 100%;
+  height: auto;
+  transition: transform 0.26s ease;
+}
 .brand img {
   height: min(1.7em, 52px);
   width: auto;
-  transform: rotate(0deg);
-  transition: transform 0.26s ease;
 }
 .navigation,
 .tools {
@@ -2039,7 +2050,7 @@ h2,
   gap: 2vw;
   padding-block: clamp(23px, 2.2vw, 44px) max(34px, env(safe-area-inset-bottom));
 }
-.about .sprite {
+.about .profile-link {
   width: min(10%, 116px);
   transform: rotate(0deg);
 }
@@ -2199,7 +2210,7 @@ h2,
     grid-template-columns: auto 1fr auto;
     gap: 1.4rem 4vw;
   }
-  .about .sprite {
+  .about .profile-link {
     width: 16vw;
     max-width: 86px;
   }
@@ -2759,7 +2770,7 @@ dialog::backdrop {
 }
 
 @media (hover: hover) and (pointer: fine) {
-  .brand:hover img {
+  .profile-link:hover img {
     transform: rotate(6deg) scale(1.07);
   }
   .navigation a:not(.github):hover::after,
