@@ -588,6 +588,18 @@ h2,
   object-fit: cover;
   object-position: 68% 50%;
 }
+/* Garder le cerisier et la lune sous la barre de navigation. */
+.illustration[src*="/powder-toy-"] {
+  --sky: max(0px, var(--top) - 0.65vw);
+  top: var(--sky);
+  height: calc(100% - var(--sky));
+  object-position: 78% 0;
+  background: #0b0828;
+  mask-image: linear-gradient(transparent, black 3%);
+}
+.scene:has(.illustration[src*="/powder-toy-"]) {
+  background: #0b0828;
+}
 .illustration.failed {
   display: none;
 }

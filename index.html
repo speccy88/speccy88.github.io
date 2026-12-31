@@ -30,7 +30,7 @@
     <link rel="apple-touch-icon" href="art/charlie-180.png" />
     <link rel="preload" as="font" type="font/woff2" href="polices/anton.woff2" crossorigin />
     <link rel="preload" as="font" type="font/woff2" href="polices/dm-sans.woff2" crossorigin />
-    <link rel="stylesheet" href="style.css?v=4" />
+    <link rel="stylesheet" href="style.css?v=5" />
     <script defer src="site.js?v=3"></script>
   </head>
   <body>
@@ -195,8 +195,8 @@
         <div class="scene" aria-hidden="true">
           <img
             class="illustration"
-            src="art/emberburrow-large.webp"
-            srcset="art/emberburrow-wide.webp 960w, art/emberburrow-large.webp 1840w"
+            src="art/powder-toy-large.webp"
+            srcset="art/powder-toy-wide.webp 960w, art/powder-toy-large.webp 1840w"
             sizes="100vw"
             alt=""
             fetchpriority="high"
@@ -207,18 +207,18 @@
         <div class="wrap hero">
           <div class="intro">
             <div class="intro-text" aria-live="polite" aria-atomic="true">
-              <h1>
-                <span class="sr-only">À la une chez speccy88 · </span><span class="hero-title">Emberburrow</span>
-                <span class="hero-sub">Les quatre lanternes</span>
+              <h1 class="long">
+                <span class="sr-only">À la une chez speccy88 · </span><span class="hero-title">The Powder Toy</span>
+                <span class="hero-sub">Édition tactile</span>
               </h1>
-              <p>Traverse le miroir de Valbois et retrouve les quatre lanternes.</p>
+              <p>Détourne une cascade, tire à la fronde ou construis un circuit.</p>
             </div>
             <div class="hero-links">
-              <a class="cta solid" href="#emberburrow"
-                ><svg class="ico i-download" aria-hidden="true" focusable="false"><use href="#download"></use></svg
-                ><span>Télécharger</span></a
+              <a class="cta solid" href="https://speccy88.github.io/powder-toy-touch/"
+                ><svg class="ico i-play" aria-hidden="true" focusable="false"><use href="#play"></use></svg
+                ><span>Jouer</span></a
               >
-              <a class="cta outline" href="#emberburrow-apercu"
+              <a class="cta outline" href="#powder-toy-apercu"
                 ><svg class="ico i-image" aria-hidden="true" focusable="false"><use href="#image"></use></svg
                 >Aperçu</a
               >
@@ -233,9 +233,15 @@
             <div class="steps">
               <button
                 type="button"
+                data-hero="powder-toy"
+                aria-label="Afficher The Powder Toy"
+                aria-pressed="true"
+              ></button>
+              <button
+                type="button"
                 data-hero="emberburrow"
                 aria-label="Afficher Emberburrow"
-                aria-pressed="true"
+                aria-pressed="false"
               ></button>
               <button
                 type="button"
@@ -282,6 +288,53 @@
           </nav>
         </div>
         <div class="games">
+          <article
+            class="game"
+            data-search="The Powder Toy"
+            data-keywords="powder toy touch powdertoy tactile simulation physique particules bac à sable eau feu fronde défis circuits électroniques mobile sandbox jouer web en ligne"
+            data-group="En ligne"
+            data-type="en-ligne"
+            data-link="#powder-toy"
+            data-thumb="art/powder-toy-mini.webp"
+            data-sujet="Édition tactile"
+            data-intro="Détourne une cascade, tire à la fronde ou construis un circuit."
+            data-art="powder-toy"
+          >
+            <a class="game-link" href="#powder-toy-apercu" aria-label="The Powder Toy, aperçu">
+              <div class="cover-area">
+                <img
+                  class="cover"
+                  src="art/powder-toy.webp"
+                  srcset="art/powder-toy-mini.webp 480w, art/powder-toy.webp 860w"
+                  sizes="(max-width:619px) 92vw, (max-width:975px) 44vw, (max-width:1530px) 30vw, 470px"
+                  alt=""
+                  width="860"
+                  height="430"
+                  loading="lazy"
+                  decoding="async"
+                />
+                <span class="hover-text"
+                  ><svg class="ico i-image" aria-hidden="true" focusable="false"><use href="#image"></use></svg>
+                  Aperçu</span
+                >
+              </div>
+              <h3>The Powder Toy</h3>
+            </a>
+            <p class="blurb">Expérimente avec l’eau, le sable et le feu dans 36 mondes.</p>
+            <div class="card-actions">
+              <a
+                class="game-go"
+                href="https://speccy88.github.io/powder-toy-touch/"
+                aria-label="Jouer en ligne à The Powder Toy"
+                ><svg class="ico i-play" aria-hidden="true" focusable="false"><use href="#play"></use></svg
+                ><span>Jouer<span class="on-mobile"> en ligne</span></span></a
+              >
+              <a class="preview-link" href="#powder-toy-apercu" aria-label="Aperçu de The Powder Toy"
+                ><svg class="ico i-image" aria-hidden="true" focusable="false"><use href="#image"></use></svg>
+                Aperçu</a
+              >
+            </div>
+          </article>
           <article
             class="game"
             data-search="Unciv Mobile"
@@ -3455,6 +3508,114 @@
               >GitHub
               <svg class="ico i-arrow-up-right" aria-hidden="true" focusable="false">
                 <use href="#arrow-up-right"></use></svg
+            ></a>
+          </div>
+        </div>
+      </article>
+      <article class="sheet" id="powder-toy">
+        <div class="sheet-head">
+          <h2 id="powder-toy-titre">The Powder Toy</h2>
+          <a class="circle close" href="#jeux" data-close aria-label="Retour aux jeux"
+            ><svg class="ico i-x" aria-hidden="true" focusable="false"><use href="#x"></use></svg
+          ></a>
+        </div>
+        <div class="sheet-tabs">
+          <div class="tabs" aria-label="The Powder Toy">
+            <a href="#powder-toy">Jouer</a><a href="#powder-toy-apercu">Aperçu</a>
+          </div>
+          <button type="button" class="copy js-only" aria-label="Copier le lien de The Powder Toy">
+            <svg class="ico i-link" aria-hidden="true" focusable="false"><use href="#link"></use></svg
+            ><span>Copier le lien</span>
+          </button>
+        </div>
+        <div class="sheet-body">
+          <div class="pane instructions" id="powder-toy-infos">
+            <p>
+              Trace une digue de sable et regarde l’eau changer de direction. Explore librement les 36 mondes
+              ou relève l’un des 363 défis de physique et d’électronique.
+            </p>
+            <a class="cta solid" href="https://speccy88.github.io/powder-toy-touch/"
+              ><svg class="ico i-play" aria-hidden="true" focusable="false"><use href="#play"></use></svg> Jouer en
+              ligne</a
+            >
+            <p class="tip">
+              Sur mobile, tourne ton écran en mode paysage. Choisis un matériau en bas de l’écran,
+              puis glisse le doigt pour le déposer.
+            </p>
+          </div>
+          <div class="pane preview" id="powder-toy-apercu">
+            <div class="gallery" role="group" aria-label="Images de The Powder Toy">
+              <figure>
+                <a
+                  href="apercus/powder-iles.webp"
+                  class="view-picture"
+                  aria-label="Agrandir l’image. La cascade des îles flottantes dans le bac à sable."
+                  ><img
+                    loading="lazy"
+                    src="apercus/powder-iles.webp"
+                    alt="La cascade des îles flottantes dans le bac à sable." /><svg
+                    class="ico i-maximize-2"
+                    aria-hidden="true"
+                    focusable="false"
+                  >
+                    <use href="#maximize-2"></use></svg
+                ></a>
+                <figcaption>La cascade des îles flottantes dans le bac à sable.</figcaption>
+              </figure>
+              <figure>
+                <a
+                  href="apercus/powder-fronde.webp"
+                  class="view-picture"
+                  aria-label="Agrandir l’image. La fronde et les cibles en mode paysage sur mobile."
+                  ><img
+                    loading="lazy"
+                    src="apercus/powder-fronde.webp"
+                    alt="La fronde et les cibles en mode paysage sur mobile." /><svg
+                    class="ico i-maximize-2"
+                    aria-hidden="true"
+                    focusable="false"
+                  >
+                    <use href="#maximize-2"></use></svg
+                ></a>
+                <figcaption>La fronde et les cibles en mode paysage sur mobile.</figcaption>
+              </figure>
+              <figure>
+                <a
+                  href="apercus/powder-barrage.webp"
+                  class="view-picture"
+                  aria-label="Agrandir l’image. Le grand barrage et les maisons à protéger dans la vallée."
+                  ><img
+                    loading="lazy"
+                    src="apercus/powder-barrage.webp"
+                    alt="Le grand barrage et les maisons à protéger dans la vallée." /><svg
+                    class="ico i-maximize-2"
+                    aria-hidden="true"
+                    focusable="false"
+                  >
+                    <use href="#maximize-2"></use></svg
+                ></a>
+                <figcaption>Le grand barrage et les maisons à protéger dans la vallée.</figcaption>
+              </figure>
+            </div>
+            <p>
+              Trace une digue de sable et regarde l’eau changer de direction. Explore librement les 36 mondes
+              ou relève l’un des 363 défis de physique et d’électronique.
+            </p>
+            <a class="cta solid" href="https://speccy88.github.io/powder-toy-touch/"
+              ><svg class="ico i-play" aria-hidden="true" focusable="false"><use href="#play"></use></svg> Jouer en
+              ligne</a
+            >
+          </div>
+          <div class="sheet-links">
+            <a class="more" href="https://powder-toy-touch.nice-goose-5646.chatgpt.site/"
+              >Site d’origine
+              <svg class="ico i-arrow-up-right" aria-hidden="true" focusable="false">
+                <use href="#arrow-up-right"></use></svg
+            ></a>
+            <a class="more" href="https://speccy88.github.io/powder-toy-touch/engine/source.tar.gz" download
+              >Code source
+              <svg class="ico i-download" aria-hidden="true" focusable="false">
+                <use href="#download"></use></svg
             ></a>
           </div>
         </div>
