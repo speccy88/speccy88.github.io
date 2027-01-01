@@ -183,6 +183,9 @@
   });
 
   // Le filtre, la fiche et l’outil actif s’expriment avec des ancres partageables.
+  const premiere = id("video-dungeon-master"),
+    youtube = one("iframe", premiere),
+    youtubeURL = youtube.src;
   function filterBy(key) {
     filters.forEach((a) => current(a, a.hash === "#" + key));
     let count = 0;
@@ -192,8 +195,135 @@
       game.hidden = !visible;
       if (visible) count++;
     }
+    const hideVideo = key === "psp" || key === "en-ligne";
+    if (premiere.hidden !== hideVideo) {
+      premiere.hidden = hideVideo;
+      // Un lecteur simplement masqué pourrait continuer à jouer en arrière-plan.
+      if (hideVideo) youtube.removeAttribute("src");
+      else youtube.src = youtubeURL;
+    }
     one(".games").dataset.filter = key;
     one(".count").textContent = count + " jeux affichés";
+  }
+
+  // Chaque vignette garde son image jusqu'à la première trame de sa démo.
+  function initDemos() {
+    if (!("IntersectionObserver" in window)) return;
+    const cards = new Map();
+    const connection = navigator.connection;
+    const automatic = () => !reduced.matches && !connection?.saveData;
+    const covered = () => document.hidden || nav.classList.contains("open") || one("dialog[open]");
+
+    function buttonFor(card) {
+      const button = document.createElement("button");
+      button.type = "button";
+      button.className = "demo-toggle";
+      card.querySelector(".game-link").after(button);
+      return button;
+    }
+    function updateButton(item) {
+      const playing = Boolean(item.video);
+      const label = (playing ? "Arrêter la démo de " : "Lire la démo de ") + item.card.dataset.search;
+      item.button.hidden = !playing && !item.manual && automatic();
+      item.button.setAttribute("aria-label", label);
+      item.button.title = label;
+      item.button.replaceChildren(svg(playing ? "pause" : "play"));
+    }
+    function stop(item) {
+      clearTimeout(item.timer);
+      item.timer = null;
+      if (!item.video) return;
+      const video = item.video;
+      item.video = null;
+      video.pause();
+      video.remove();
+      video.removeAttribute("src");
+      video.load();
+      updateButton(item);
+    }
+    function start(item) {
+      if (item.video || item.card.hidden || covered()) return;
+      const video = document.createElement("video");
+      item.video = video;
+      video.className = "demo";
+      video.setAttribute("aria-hidden", "true");
+      video.muted = video.defaultMuted = video.playsInline = video.loop = true;
+      video.disablePictureInPicture = true;
+      video.addEventListener("playing", () => video.classList.add("playing"), { once: true });
+      function fallback() {
+        if (item.video !== video) return;
+        item.manual = true;
+        stop(item);
+      }
+      video.addEventListener("error", fallback, { once: true });
+      item.area.prepend(video);
+      video.src = item.card.dataset.demo;
+      updateButton(item);
+      video.play().catch(fallback);
+    }
+    function schedule(item) {
+      if (!item.visible || covered()) return stop(item);
+      if (item.timer || item.video || item.manual || !automatic()) return;
+      item.timer = setTimeout(() => {
+        item.timer = null;
+        if (item.visible && automatic()) start(item);
+      }, 7000);
+    }
+    for (const card of games) {
+      if (!card.dataset.demo) continue;
+      const area = one(".cover-area", card);
+      const item = { card, area, button: buttonFor(card), visible: false, manual: false };
+      cards.set(area, item);
+      updateButton(item);
+      item.button.addEventListener("click", () => {
+        item.manual = true;
+        if (item.video) stop(item);
+        else start(item);
+      });
+    }
+
+    // La barre du haut et, sur mobile, les filtres collants masquent une partie de la fenêtre.
+    const bar = one(".filters");
+    let observer, inset;
+    function observe() {
+      const top = header.offsetHeight + (getComputedStyle(bar).position === "sticky" ? bar.offsetHeight : 0);
+      if (inset === top) return;
+      inset = top;
+      observer?.disconnect();
+      observer = new IntersectionObserver((entries) => {
+        for (const entry of entries) {
+          const item = cards.get(entry.target);
+          item.visible = entry.isIntersecting && entry.intersectionRatio >= 0.6;
+          schedule(item);
+        }
+      }, { threshold: [0, 0.6], rootMargin: `-${top}px 0px 0px` });
+      for (const area of cards.keys()) observer.observe(area);
+    }
+    observe();
+    if ("ResizeObserver" in window) {
+      const resize = new ResizeObserver(observe);
+      resize.observe(header);
+      resize.observe(bar);
+    }
+    const refresh = () => cards.forEach(schedule);
+    const overlays = new MutationObserver(refresh);
+    for (const modal of all("dialog")) overlays.observe(modal, { attributeFilter: ["open"] });
+    overlays.observe(nav, { attributeFilter: ["class"] });
+    document.addEventListener("visibilitychange", refresh);
+    window.addEventListener("pagehide", () => cards.forEach(stop));
+    window.addEventListener("pageshow", refresh);
+    let autoplay = automatic();
+    function preferences() {
+      if (autoplay === automatic()) return;
+      autoplay = automatic();
+      cards.forEach((item) => {
+        stop(item);
+        updateButton(item);
+        schedule(item);
+      });
+    }
+    reduced.addEventListener("change", preferences);
+    connection?.addEventListener?.("change", preferences);
   }
   function tabs(links, panels) {
     links[0].parentElement.setAttribute("role", "tablist");
@@ -323,6 +453,7 @@
     const filtered = filters.some((a) => a.hash === "#" + key);
     const index = tools.findIndex((tool) => tool.id === key);
     if (filtered) filterBy(key);
+    if (key === premiere.id && premiere.hidden) filterBy("jeux");
     if (index !== -1) showTool(index);
     const target = filtered ? id("jeux") : index !== -1 ? id("developpement") : id(key);
     if (action === "click" || action === "load") {
@@ -679,4 +810,5 @@
   root.classList.add("interactive");
   route();
   indicate();
+  initDemos();
 })();

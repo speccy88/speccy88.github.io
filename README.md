@@ -15,6 +15,16 @@ Le site est publié par GitHub Pages depuis la racine de la branche `main`. Le f
 
 Pour tester une modification sur ton ordinateur, exécute `python3 -m http.server 8080` dans ce dossier, puis ouvre [la version locale](http://localhost:8080/). Aucune compilation n’est requise.
 
+## Vidéos des jeux
+
+La [vidéo de Dungeon Master](https://speccy88.github.io/#video-dungeon-master) est intégrée à la section Jeux. Pour la remplacer, modifie l’adresse du lecteur YouTube et le lien direct dans `#video-dungeon-master`.
+
+Chaque carte indique le chemin de son extrait dans `data-demo`. Pour ajouter une démo, place une courte vidéo MP4 (H.264, format 2:1, sans piste audio) dans `demos/`. Laisse l’attribut de côté pour une carte sans vidéo.
+
+Après sept secondes de visibilité continue, la vidéo de la carte se charge et tourne en boucle. Elle s’arrête lorsque la vignette sort de la vue ou qu’une fenêtre s’ouvre. En mode de réduction des animations ou d’économie de données signalé par le navigateur, le bouton de lecture remplace le démarrage automatique.
+
+Les extraits présentent les jeux en ligne, les captures des jeux Triforge et Kobo Deluxe Go sous PPSSPP. La démo de Descent Go présente les commandes par un montage des [captures du portage PSP](https://github.com/speccy88/descent-psp-go/tree/main/docs/evidence).
+
 ## Visuels et crédits
 
 - [Charlie en haute définition](art/charlie.png) et ses déclinaisons pour le web sont dans `art/`. Les captures des projets sont dans `apercus/`.

@@ -30,8 +30,8 @@
     <link rel="apple-touch-icon" href="art/charlie-180.png" />
     <link rel="preload" as="font" type="font/woff2" href="polices/anton.woff2" crossorigin />
     <link rel="preload" as="font" type="font/woff2" href="polices/dm-sans.woff2" crossorigin />
-    <link rel="stylesheet" href="style.css?v=5" />
-    <script defer src="site.js?v=3"></script>
+    <link rel="stylesheet" href="style.css?v=6" />
+    <script defer src="site.js?v=4"></script>
   </head>
   <body>
     <a class="skip" href="#jeux">Aller aux jeux</a>
@@ -139,6 +139,10 @@
       </symbol>
       <symbol id="play" viewBox="0 0 24 24" stroke="none" fill="currentColor">
         <path d="M5 4.1C5 2.8 6.3 2 7.5 2.7l13.3 7.9a1.6 1.6 0 0 1 0 2.8L7.5 21.3C6.3 22 5 21.2 5 19.9Z" />
+      </symbol>
+      <symbol id="pause" viewBox="0 0 24 24" stroke="none" fill="currentColor">
+        <rect x="5" y="3" width="5" height="18" rx="1" />
+        <rect x="14" y="3" width="5" height="18" rx="1" />
       </symbol>
     </svg>
     <header class="masthead">
@@ -287,6 +291,31 @@
             <a id="triforge" href="#triforge">Triforge</a><a id="psp" href="#psp">PSP Go</a>
           </nav>
         </div>
+        <section id="video-dungeon-master" class="premiere" aria-labelledby="titre-video">
+          <iframe
+            title="Dungeon Master, vidéo de speccy88 sur YouTube"
+            src="https://www.youtube-nocookie.com/embed/L9I7yIl58Cg?playsinline=1&amp;rel=0"
+            width="640"
+            height="360"
+            loading="lazy"
+            referrerpolicy="strict-origin-when-cross-origin"
+            allow="encrypted-media; picture-in-picture; fullscreen; web-share"
+            allowfullscreen
+          ></iframe>
+          <div class="premiere-copy">
+            <span class="premiere-label"><svg class="ico" aria-hidden="true"><use href="#play"></use></svg> En vidéo</span>
+            <h3 id="titre-video">Dungeon Master</h3>
+            <p>Creuse tes galeries, pose tes pièges et défends le puits pendant 18 sièges.</p>
+            <div class="premiere-links">
+              <a class="cta" href="#dungeon-master">
+                <svg class="ico" aria-hidden="true"><use href="#download"></use></svg> Jeu Triforge
+              </a>
+              <a href="https://youtu.be/L9I7yIl58Cg" class="youtube-link" aria-label="Voir Dungeon Master sur YouTube">
+                YouTube <svg class="ico" aria-hidden="true"><use href="#arrow-up-right"></use></svg>
+              </a>
+            </div>
+          </div>
+        </section>
         <div class="games">
           <article
             class="game"
@@ -295,6 +324,7 @@
             data-group="En ligne"
             data-type="en-ligne"
             data-link="#powder-toy"
+            data-demo="demos/powder-toy.mp4"
             data-thumb="art/powder-toy-mini.webp"
             data-sujet="Édition tactile"
             data-intro="Détourne une cascade, tire à la fronde ou construis un circuit."
@@ -342,6 +372,7 @@
             data-group="En ligne"
             data-type="en-ligne"
             data-link="#raft-survival"
+            data-demo="demos/raft-survival.mp4"
             data-thumb="art/raft-survival-mini.webp"
           >
             <a class="game-link" href="#raft-survival-apercu" aria-label="Raft Survival, aperçu">
@@ -386,6 +417,7 @@
             data-group="En ligne"
             data-type="en-ligne"
             data-link="#pixel-dungeon-tactics"
+            data-demo="demos/pixel-dungeon-tactics.mp4"
             data-thumb="art/pixel-dungeon-tactics-mini.webp"
           >
             <a class="game-link" href="#pixel-dungeon-tactics-apercu" aria-label="Pixel Dungeon Tactics, aperçu">
@@ -430,6 +462,7 @@
             data-group="En ligne"
             data-type="en-ligne"
             data-link="#unciv"
+            data-demo="demos/unciv.mp4"
             data-thumb="art/unciv-mini.webp"
             data-sujet="Stratégie au tour par tour"
             data-intro="Fonde ta première ville et bâtis un empire, un tour à la fois."
@@ -477,6 +510,7 @@
             data-group="En ligne"
             data-type="en-ligne"
             data-link="#return-fire"
+            data-demo="demos/return-fire.mp4"
             data-thumb="art/return-fire-mini.webp"
             data-sujet="La campagne des îles"
             data-intro="Détruis la tour adverse et ramène le drapeau en jeep."
@@ -524,6 +558,7 @@
             data-group="En ligne"
             data-type="en-ligne"
             data-link="#kobo"
+            data-demo="demos/kobo.mp4"
             data-thumb="art/kobo-mini.webp"
           >
             <a class="game-link" href="#kobo-apercu" aria-label="Kobo Deluxe JS, aperçu">
@@ -568,6 +603,7 @@
             data-group="En ligne"
             data-type="en-ligne"
             data-link="#aliens-aliens-invaders"
+            data-demo="demos/aliens-aliens-invaders.mp4"
             data-thumb="art/aliens-mini.webp"
           >
             <a
@@ -619,6 +655,7 @@
             data-group="En ligne"
             data-type="en-ligne"
             data-link="#tarncoil"
+            data-demo="demos/tarncoil.mp4"
             data-thumb="art/tarncoil-mini.webp"
           >
             <a class="game-link" href="#tarncoil-apercu" aria-label="Rust &amp; Dusk, aperçu">
@@ -663,6 +700,7 @@
             data-group="En ligne"
             data-type="en-ligne"
             data-link="#haunted-pinball-nightfall"
+            data-demo="demos/haunted-pinball-nightfall.mp4"
             data-thumb="art/pinball-mini.webp"
           >
             <a class="game-link" href="#haunted-pinball-nightfall-apercu" aria-label="Haunted Pinball, aperçu">
@@ -710,6 +748,7 @@
             data-group="En ligne"
             data-type="en-ligne"
             data-link="#neon-district"
+            data-demo="demos/neon-district.mp4"
             data-thumb="art/neon-mini.webp"
           >
             <a class="game-link" href="#neon-district-apercu" aria-label="Neon District, aperçu">
@@ -754,6 +793,7 @@
             data-group="En ligne"
             data-type="en-ligne"
             data-link="#pendu-marin"
+            data-demo="demos/pendu-marin.mp4"
             data-thumb="art/plongee-mini.webp"
           >
             <a class="game-link" href="#pendu-marin-apercu" aria-label="Pendu Marin, aperçu">
@@ -798,6 +838,7 @@
             data-group="En ligne"
             data-type="en-ligne"
             data-link="#a-dark-room"
+            data-demo="demos/a-dark-room.mp4"
             data-thumb="art/chambre-mini.webp"
           >
             <a class="game-link" href="#a-dark-room-apercu" aria-label="A Dark Room, aperçu">
@@ -842,6 +883,7 @@
             data-group="En ligne"
             data-type="en-ligne"
             data-link="#prism-roll"
+            data-demo="demos/prism-roll.mp4"
             data-thumb="art/prism-mini.webp"
           >
             <a class="game-link" href="#prism-roll-apercu" aria-label="Prism Roll, aperçu">
@@ -886,6 +928,7 @@
             data-group="En ligne"
             data-type="en-ligne"
             data-link="#pinewater"
+            data-demo="demos/pinewater.mp4"
             data-thumb="art/pinewater-mini.webp"
           >
             <a class="game-link" href="#pinewater-apercu" aria-label="Pinewater Park, aperçu">
@@ -930,6 +973,7 @@
             data-group="En ligne"
             data-type="en-ligne"
             data-link="#glisse-alpine"
+            data-demo="demos/glisse-alpine.mp4"
             data-thumb="art/glisse-mini.webp"
           >
             <a class="game-link" href="#glisse-alpine-apercu" aria-label="Glisse alpine, aperçu">
@@ -974,6 +1018,7 @@
             data-group="En ligne"
             data-type="en-ligne"
             data-link="#dust-racing"
+            data-demo="demos/dust-racing.mp4"
             data-thumb="art/dust-mini.webp"
           >
             <a class="game-link" href="#dust-racing-apercu" aria-label="Dust Racing 2D, aperçu">
@@ -1018,6 +1063,7 @@
             data-group="En ligne"
             data-type="en-ligne"
             data-link="#rally-noir"
+            data-demo="demos/rally-noir.mp4"
             data-thumb="art/rally-mini.webp"
           >
             <a class="game-link" href="#rally-noir-apercu" aria-label="Rally Noir, aperçu">
@@ -1062,6 +1108,7 @@
             data-group="En ligne"
             data-type="en-ligne"
             data-link="#super-hexagon"
+            data-demo="demos/super-hexagon.mp4"
             data-thumb="art/hexagon-mini.webp"
           >
             <a class="game-link" href="#super-hexagon-apercu" aria-label="Super Hexagon, aperçu">
@@ -1106,6 +1153,7 @@
             data-group="En ligne"
             data-type="en-ligne"
             data-link="#strata"
+            data-demo="demos/strata.mp4"
             data-thumb="art/strata-mini.webp"
           >
             <a class="game-link" href="#strata-apercu" aria-label="Strata, aperçu">
@@ -1150,6 +1198,7 @@
             data-group="En ligne"
             data-type="en-ligne"
             data-link="#kobo-3d"
+            data-demo="demos/kobo-3d.mp4"
             data-thumb="art/kobo-3d-mini.webp"
           >
             <a class="game-link" href="#kobo-3d-apercu" aria-label="Kobo 3D Deluxe, aperçu">
@@ -1194,6 +1243,7 @@
             data-group="En ligne"
             data-type="en-ligne"
             data-link="#sandcastle"
+            data-demo="demos/sandcastle.mp4"
             data-thumb="art/sandcastle-mini.webp"
           >
             <a class="game-link" href="#sandcastle-apercu" aria-label="Sandcastle Cove, aperçu">
@@ -1238,6 +1288,7 @@
             data-group="En ligne"
             data-type="en-ligne"
             data-link="#paperclip"
+            data-demo="demos/paperclip.mp4"
             data-thumb="art/paperclip-mini.webp"
           >
             <a class="game-link" href="#paperclip-apercu" aria-label="Paperclip Works, aperçu">
@@ -1282,6 +1333,7 @@
             data-group="Triforge"
             data-type="triforge"
             data-link="#emberburrow"
+            data-demo="demos/emberburrow.mp4"
             data-thumb="art/emberburrow-mini.webp"
             data-sujet="Les quatre lanternes"
             data-intro="Traverse le miroir de Valbois et retrouve les quatre lanternes."
@@ -1322,10 +1374,11 @@
           <article
             class="game"
             data-search="Dungeon Master"
-            data-keywords="donjon défense stratégie pièges Mac sièges hyrule puits Dungeon-Master-Triforge à télécharger téléchargement Triforge 1.11.0 1.3.0"
+            data-keywords="donjon défense stratégie pièges Mac sièges hyrule puits Dungeon-Master-Triforge à télécharger téléchargement Triforge 1.11.0 1.3.0 vidéo youtube"
             data-group="Triforge"
             data-type="triforge"
             data-link="#dungeon-master"
+            data-demo="demos/dungeon-master.mp4"
             data-thumb="art/dungeon-master-mini.webp"
           >
             <a class="game-link" href="#dungeon-master-apercu" aria-label="Dungeon Master, aperçu">
@@ -1348,6 +1401,9 @@
               </div>
               <h3>Dungeon Master</h3>
             </a>
+            <a class="video-jump" href="#video-dungeon-master" aria-label="Voir la vidéo de Dungeon Master">
+              <svg class="ico" aria-hidden="true"><use href="#play"></use></svg> Vidéo
+            </a>
             <p class="blurb">Défends le puits et repousse les assaillants dans les galeries.</p>
             <div class="card-actions">
               <a class="game-go" href="#dungeon-master" aria-label="Télécharger Dungeon Master pour Triforge"
@@ -1367,6 +1423,7 @@
             data-group="Triforge"
             data-type="triforge"
             data-link="#last-settlement"
+            data-demo="demos/last-settlement.mp4"
             data-thumb="art/last-settlement-mini.webp"
           >
             <a class="game-link" href="#last-settlement-apercu" aria-label="The Last Settlement, aperçu">
@@ -1408,6 +1465,7 @@
             data-group="PSP Go"
             data-type="psp"
             data-link="#descent"
+            data-demo="demos/descent.mp4"
             data-thumb="art/descent-mini.webp"
           >
             <a class="game-link" href="#descent-apercu" aria-label="Descent Go, aperçu">
@@ -1449,6 +1507,7 @@
             data-group="PSP Go"
             data-type="psp"
             data-link="#kobo-go"
+            data-demo="demos/kobo-go.mp4"
             data-thumb="art/kobo-go-mini.webp"
           >
             <a class="game-link" href="#kobo-go" aria-label="Kobo Deluxe Go, détails">
@@ -4403,6 +4462,9 @@
             >
           </div>
           <div class="sheet-links">
+            <a class="more" href="#video-dungeon-master">
+              <svg class="ico i-play" aria-hidden="true"><use href="#play"></use></svg> Voir la vidéo
+            </a>
             <a class="more" href="https://github.com/speccy88/Dungeon-Master-Triforge/blob/main/README.fr.md"
               >Installation
               <svg class="ico i-arrow-up-right" aria-hidden="true" focusable="false">
